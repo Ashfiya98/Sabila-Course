@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Report Belajar — Sabila Course</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f4f6f5;
+      margin: 0;
+      padding: 20px;
+      color: #1f2937;
+    }
+    .container { max-width: 720px; margin: 0 auto; }
+    .header {
+      background: #0f766e;
+      color: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+    .header h1 { margin: 0 0 6px; font-size: 22px; }
+    .header p { margin: 0; opacity: 0.92; font-size: 14px; }
+    .box {
+      background: #fff;
+      padding: 16px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      margin-bottom: 14px;
+    }
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px 14px;
+      font-size: 16px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+    button.btn-primary {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      background: #0f766e;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .label-small {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #374151;
+      margin: 12px 0 6px;
+    }
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid #0f766e;
+      background: #ffffff;
+      color: #0f766e;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: #0f766e;
+      color: #ffffff;
+    }
+    .summary {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      padding: 16px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+    .summary-total {
+      font-size: 22px;
+      font-weight: 800;
+      color: #065f46;
+      margin-top: 6px;
+    }
+    .card {
+      background: #fff;
+      padding: 16px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      margin-bottom: 12px;
+      border-left: 5px solid #0f766e;
+    }
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .tanggal { font-weight: 700; color: #0f766e; }
+    .harga { font-weight: 700; color: #111827; }
+    .row { margin: 5px 0; font-size: 14px; line-height: 1.45; }
+    .empty {
+      background: #fff;
+      padding: 16px;
+      border-radius: 12px;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Sabila Course</h1>
+      <p>Riwayat Progres Belajar Harian & Rekap Tagihan Bulanan</p>
+    </div>
+
+    <div class="box">
+      <label for="queryInput" class="label-small" style="margin-top:0;">Ketik Nama Anak atau ID Santri</label>
+      <input
+        id="queryInput"
+        type="text"
+        placeholder="Contoh: Kirana, Kirana 1, atau Zalika"
+        onkeydown="if(event.key==='Enter') cariSantri()"
+      />
+      <button type="button" class="btn-primary" onclick="cariSantri()">Lihat Progres & Tagihan</button>
+
+      <div id="santriArea" style="display:none;">
+        <span class="label-small">Pilih Santri</span>
+        <div id="santriChips" class="chip-group"></div>
+
+        <span class="label-small">Filter Bulan</span>
+        <div id="bulanChips" class="chip-group"></div>
+      </div>
+    </div>
+
+    <div id="hasil"></div>
+  </div>
+
+  <script>
+    const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSh6tYnEjb2ANT6O4n_TBUqXDBkbynasdPsKYR-Nrw3q_Lxv10ZilRMlCMekoLYEzavvgkQsIidDCig/pub?gid=0&single=true&output=csv";
+
+    let semuaRows = [];
+    let daftarIdCocok = [];
+    let idAktif = "";
+    let bulanAktif = "ALL";
+
+    const rupiah = (n) =>
+      new Intl.NumberFormat("id-ID", {
+        style: "currency",
+        currency: "IDR",
+        maximumFractionDigits: 0
+      }).format(n);
+
+    function norm(s) {
+      return String(s || "").trim().toLowerCase().replace(/\s+/g, " ");
+    }
+
+    function parseCSV(text) {
+      const rows = [];
+      let row = [], val = "", inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i], next = text[i + 1];
+        if (ch === '"' && inQuotes && next === '"') { val += '"'; i++; }
+        else if (ch === '"') { inQuotes = !inQuotes; }
+        else if (ch === ',' && !inQuotes) { row.push(val.trim()); val = ""; }
+        else if ((ch === '\n' || ch === '\r') && !inQuotes) {
+          if (ch === '\r' && next === '\n') i++;
+          row.push(val.trim());
+          if (row.some(cell => cell !== "")) rows.push(row);
+          row = []; val = "";
+        } else { val += ch; }
+      }
+      if (val.length || row.length) { row.push(val.trim()); rows.push(row); }
+      const headers = rows.shift().map(h => norm(h));
+      return rows.map(r => Object.fromEntries(headers.map((h, idx) => [h, (r[idx] || "").trim()])));
+    }
+
+    function ambilBulan(tgl) {
+      const s = String(tgl || "").trim();
+      const iso = s.match(/^(\d{4}-\d{2})/);
+      if (iso) return iso[1];
+      const dmy = s.match(/^\d{1,2}[\/\-](\d{1,2})[\/\-](\d{4})/);
+      if (dmy) return `${dmy[3]}-${dmy[2].padStart(2, "0")}`;
+      return "Lainnya";
+    }
+
+    function labelBulan(ym) {
+      if (ym === "ALL") return "Semua Bulan";
+      const [y, m] = ym.split("-");
+      const nama = {
+        "01": "Jan", "02": "Feb", "03": "Mar", "04": "Apr",
+        "05": "Mei", "06": "Jun", "07": "Jul", "08": "Agu",
+        "09": "Sep", "10": "Okt", "11": "Nov", "12": "Des"
+      };
+      return `${nama[m] || m} ${y}`;
+    }
+
+    function parseTarif(raw) {
+      return Number(String(raw || "0").replace(/[^\d]/g, "")) || 0;
+    }
+
+    async function muatCSV() {
+      const baseUrl = CSV_URL + (CSV_URL.includes("?") ? "&" : "?") + "t=" + Date.now();
+      const candidates = [
+        baseUrl,
+        "https://api.allorigins.win/raw?url=" + encodeURIComponent(baseUrl)
+      ];
+
+      let lastError = null;
+      for (const url of candidates) {
+        try {
+          const res = await fetch(url, { cache: "no-store" });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const text = await res.text();
+          if (text.trim().startsWith("<!DOCTYPE") || text.includes("<html")) {
+            throw new Error("Bukan CSV (cek Publish to web)");
+          }
+          return parseCSV(text);
+        } catch (e) {
+          lastError = e;
+        }
+      }
+      throw lastError || new Error("Gagal memuat CSV");
+    }
+
+    async function cariSantri() {
+      const q = norm(document.getElementById("queryInput").value);
+      const hasil = document.getElementById("hasil");
+      const santriArea = document.getElementById("santriArea");
+
+      if (!q) {
+        santriArea.style.display = "none";
+        hasil.innerHTML = `<div class="empty">Ketik nama anak atau ID santri terlebih dahulu.</div>`;
+        return;
+      }
+
+      hasil.innerHTML = `<div class="empty">Memuat data dari Google Sheets...</div>`;
+
+      try {
+        semuaRows = await muatCSV();
+
+        const cocokId = semuaRows.filter(r => norm(r.id) === q);
+        const kandidat = cocokId.length ? cocokId : semuaRows.filter(r => norm(r.nama).includes(q));
+
+        if (!kandidat.length) {
+          santriArea.style.display = "none";
+          hasil.innerHTML = `<div class="empty">Data untuk "<strong>${q}</strong>" belum ditemukan.</div>`;
+          return;
+        }
+
+        const mapSantri = new Map();
+        kandidat.forEach(r => {
+          const key = norm(r.id) || norm(r.nama);
+          if (!mapSantri.has(key)) {
+            mapSantri.set(key, { key, id: r.id || r.nama, nama: r.nama || r.id });
+          }
+        });
+
+        daftarIdCocok = [...mapSantri.values()];
+        idAktif = daftarIdCocok[0].key;
+        bulanAktif = "ALL";
+
+        santriArea.style.display = "block";
+        renderChips();
+        renderHasil();
+      } catch (err) {
+        santriArea.style.display = "none";
+        hasil.innerHTML = `<div class="empty">Gagal memuat Google Sheets (${err.message || "cek publish CSV"}).</div>`;
+      }
+    }
+
+    function getRowsSantriAktif() {
+      return semuaRows
+        .filter(r => (norm(r.id) || norm(r.nama)) === idAktif)
+        .sort((a, b) => String(b.tanggal || "").localeCompare(String(a.tanggal || "")));
+    }
+
+    function renderChips() {
+      const santriChips = document.getElementById("santriChips");
+      santriChips.innerHTML = daftarIdCocok.map(s => `
+        <button
+          type="button"
+          class="chip ${s.key === idAktif ? "active" : ""}"
+          onclick="pilihSantri('${s.key.replace(/'/g, "\\'")}')"
+        >${s.nama} (${s.id})</button>
+      `).join("");
+
+      const rowsSantri = getRowsSantriAktif();
+      const bulanList = ["ALL", ...new Set(rowsSantri.map(r => ambilBulan(r.tanggal)))];
+      if (!bulanList.includes(bulanAktif)) bulanAktif = "ALL";
+
+      const bulanChips = document.getElementById("bulanChips");
+      bulanChips.innerHTML = bulanList.map(b => {
+        const jumlah = b === "ALL"
+          ? rowsSantri.length
+          : rowsSantri.filter(r => ambilBulan(r.tanggal) === b).length;
+        return `
+          <button
+            type="button"
+            class="chip ${b === bulanAktif ? "active" : ""}"
+            onclick="pilihBulan('${b}')"
+          >${labelBulan(b)} (${jumlah}x)</button>
+        `;
+      }).join("");
+    }
+
+    function pilihSantri(key) {
+      idAktif = key;
+      bulanAktif = "ALL";
+      renderChips();
+      renderHasil();
+    }
+
+    function pilihBulan(bulan) {
+      bulanAktif = bulan;
+      renderChips();
+      renderHasil();
+    }
+
+    function renderHasil() {
+      const rowsSantri = getRowsSantriAktif();
+      if (!rowsSantri.length) return;
+
+      const daftar = bulanAktif === "ALL"
+        ? rowsSantri
+        : rowsSantri.filter(r => ambilBulan(r.tanggal) === bulanAktif);
+
+      const totalTagihan = daftar.reduce((sum, r) => sum + parseTarif(r.tarif), 0);
+      const profil = rowsSantri[0];
+
+      document.getElementById("hasil").innerHTML = `
+        <div class="summary">
+          <div><strong>${profil.nama}</strong> — ID: <strong>${profil.id}</strong></div>
+          <div class="row">Periode: <strong>${labelBulan(bulanAktif)}</strong> · Jumlah pertemuan: <strong>${daftar.length}x</strong></div>
+          <div class="summary-total">Total Tagihan: ${rupiah(totalTagihan)}</div>
+        </div>
+        ${daftar.map(item => `
+          <div class="card">
+            <div class="top-row">
+              <div class="tanggal">${item.hari ? item.hari + ", " : ""}${item.tanggal}</div>
+              <div class="harga">${rupiah(parseTarif(item.tarif))}</div>
+            </div>
+            <div class="row"><strong>Materi:</strong> ${item.materi || "-"}</div>
+            <div class="row"><strong>Hafalan:</strong> ${item.hafalan || "-"}</div>
+            <div class="row"><strong>Catatan:</strong> ${item.catatan || "-"}</div>
+          </div>
+        `).join("")}
+      `;
+    }
+  </script>
+</body>
+</html>

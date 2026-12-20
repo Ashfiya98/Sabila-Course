@@ -208,11 +208,27 @@
     }
 
     async function muatCSV() {
-      const url = CSV_URL + (CSV_URL.includes("?") ? "&" : "?") + "t=" + Date.now();
-      const res = await fetch(url);
-      if (!res.ok) throw new Error("Fetch gagal");
-      const text = await res.text();
-      return parseCSV(text);
+      const baseUrl = CSV_URL + (CSV_URL.includes("?") ? "&" : "?") + "t=" + Date.now();
+      const candidates = [
+        baseUrl,
+        "https://api.allorigins.win/raw?url=" + encodeURIComponent(baseUrl)
+      ];
+
+      let lastError = null;
+      for (const url of candidates) {
+        try {
+          const res = await fetch(url, { cache: "no-store" });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const text = await res.text();
+          if (text.trim().startsWith("<!DOCTYPE") || text.includes("<html")) {
+            throw new Error("Bukan CSV (cek Publish to web)");
+          }
+          return parseCSV(text);
+        } catch (e) {
+          lastError = e;
+        }
+      }
+      throw lastError || new Error("Gagal memuat CSV");
     }
 
     async function cariSantri() {
@@ -257,7 +273,7 @@
         renderHasil();
       } catch (err) {
         santriArea.style.display = "none";
-        hasil.innerHTML = `<div class="empty">Gagal memuat Google Sheets. Pastikan link CSV sudah di-publish dan benar.</div>`;
+        hasil.innerHTML = `<div class="empty">Gagal memuat Google Sheets (${err.message || "cek publish CSV"}).</div>`;
       }
     }
 

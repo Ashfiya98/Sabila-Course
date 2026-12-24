@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tagihan &amp; Laporan — Sabila Course</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #f7f4ec;
+      --surface: #ffffff;
+      --emerald-950: #0e3328;
+      --emerald-800: #184f3e;
+      --emerald-100: #e7f0ec;
+      --gold-600: #a97c26;
+      --gold-300: #e4c57c;
+      --ink: #172621;
+      --ink-soft: #586962;
+      --line: #dfd5c0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+
+    .topbar {
+      background: linear-gradient(180deg, var(--emerald-950) 0%, var(--emerald-800) 100%);
+      color: #fff;
+      border-bottom: 1px solid rgba(228, 197, 124, 0.55);
+      padding: 1.8rem 1.25rem 1.6rem;
+      text-align: center;
+    }
+
+    .basmala {
+      font-family: 'Amiri', serif;
+      font-size: 1.35rem;
+      color: var(--gold-300);
+      margin-bottom: 0.25rem;
+    }
+
+    .topbar h1 { font-size: 1.65rem; font-weight: 700; margin-bottom: 0.3rem; }
+    .topbar p { font-size: 0.9rem; color: rgba(255, 255, 255, 0.86); margin-bottom: 1.1rem; }
+
+    .nav-pills {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.35rem;
+      border-radius: 999px;
+      background: rgba(9, 32, 25, 0.48);
+      border: 1px solid rgba(228, 197, 124, 0.35);
+    }
+
+    .nav-pills a {
+      text-decoration: none;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+    }
+
+    .nav-pills a.active {
+      background: var(--gold-300);
+      color: var(--emerald-950);
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 1.6rem 1.25rem 3rem;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 1.35rem;
+      box-shadow: 0 10px 28px rgba(14, 51, 40, 0.05);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 220px;
+      padding: 0.65rem 0.95rem;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--ink);
+      background: #fcfaf5;
+    }
+
+    .search-box:focus {
+      outline: none;
+      border-color: var(--gold-600);
+    }
+
+    .btn-refresh {
+      padding: 0.65rem 1.05rem;
+      border: 1px solid var(--gold-600);
+      background: var(--emerald-800);
+      color: #fff;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-refresh:hover { background: var(--emerald-950); }
+
+    .status-text {
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+      margin-bottom: 0.85rem;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      text-align: left;
+    }
+
+    thead {
+      background: var(--emerald-950);
+      color: #fff;
+    }
+
+    th, td {
+      padding: 0.78rem 0.9rem;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+
+    th {
+      font-weight: 600;
+      color: var(--gold-300);
+    }
+
+    tbody tr:nth-child(even) { background: #fbf9f3; }
+    tbody tr:hover { background: var(--emerald-100); }
+
+    .empty-state {
+      padding: 2rem;
+      text-align: center;
+      color: var(--ink-soft);
+      font-size: 0.9rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 0 1.25rem 2.2rem;
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="basmala">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+    <h1>Tagihan &amp; Laporan Mengaji</h1>
+    <p>Rekap pertemuan dan pembayaran Sabila Course terhubung langsung dengan Google Sheets.</p>
+    <nav class="nav-pills">
+      <a href="index.html">Beranda</a>
+      <a href="juzamma.html">Juz 'Amma</a>
+      <a href="tagihan.html" class="active">Tagihan &amp; Laporan</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <div class="toolbar">
+        <input
+          type="text"
+          id="searchInput"
+          class="search-box"
+          placeholder="Cari nama santri, tanggal, atau status..."
+        />
+        <button type="button" id="refreshBtn" class="btn-refresh">↻ Muat Ulang Data</button>
+      </div>
+      <div id="statusText" class="status-text">Memuat data dari Google Sheets...</div>
+      <div class="table-wrap" id="tableWrap">
+        <div class="empty-state">Sedang mengambil data...</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Sabila Course • Founder: Sa'adatul Ashfiya, M.H.
+  </footer>
+
+  <script>
+    const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSh6tYnEjb2ANT6O4n_TBUqXDBkbynasdPsKYR-Nrw3q_Lxv10ZilRMlCMekoLYEzavvgkQsIidDCig/pub?gid=0&single=true&output=csv';
+
+    let allRows = [];
+    let headers = [];
+
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let field = '';
+      let inQuotes = false;
+
+      for (let i = 0; i < text.length; i++) {
+        const char = text[i];
+        const next = text[i + 1];
+
+        if (char === '"') {
+          if (inQuotes && next === '"') {
+            field += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (char === ',' && !inQuotes) {
+          row.push(field.trim());
+          field = '';
+        } else if ((char === '\n' || char === '\r') && !inQuotes) {
+          if (char === '\r' && next === '\n') i++;
+          row.push(field.trim());
+          if (row.some((cell) => cell !== '')) rows.push(row);
+          row = [];
+          field = '';
+        } else {
+          field += char;
+        }
+      }
+
+      if (field.length > 0 || row.length > 0) {
+        row.push(field.trim());
+        if (row.some((cell) => cell !== '')) rows.push(row);
+      }
+
+      return rows;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function renderTable(rows) {
+      const wrap = document.getElementById('tableWrap');
+      if (!headers.length) {
+        wrap.innerHTML = '<div class="empty-state">Data spreadsheet masih kosong.</div>';
+        return;
+      }
+
+      if (!rows.length) {
+        wrap.innerHTML = '<div class="empty-state">Tidak ada data yang cocok dengan pencarian.</div>';
+        return;
+      }
+
+      const thead = '<thead><tr>' + headers.map((h) => `<th>${escapeHtml(h)}</th>`).join('') + '</tr></thead>';
+      const tbody =
+        '<tbody>' +
+        rows
+          .map(
+            (r) =>
+              '<tr>' +
+              headers.map((_, idx) => `<td>${escapeHtml(r[idx] || '')}</td>`).join('') +
+              '</tr>'
+          )
+          .join('') +
+        '</tbody>';
+
+      wrap.innerHTML = `<table>${thead}${tbody}</table>`;
+    }
+
+    async function loadSheet() {
+      const status = document.getElementById('statusText');
+      status.textContent = 'Memuat data dari Google Sheets...';
+      try {
+        const res = await fetch(CSV_URL + '&t=' + Date.now());
+        if (!res.ok) throw new Error('Gagal mengakses link CSV');
+        const text = await res.text();
+        const parsed = parseCSV(text);
+
+        if (!parsed.length) {
+          headers = [];
+          allRows = [];
+          status.textContent = 'Data kosong.';
+          renderTable([]);
+          return;
+        }
+
+        headers = parsed[0];
+        allRows = parsed.slice(1);
+        status.textContent = `Berhasil memuat ${allRows.length} baris data.`;
+        applyFilter();
+      } catch (err) {
+        status.textContent = 'Gagal memuat data. Pastikan spreadsheet sudah dipublikasikan ke web (Publish to web).';
+        document.getElementById('tableWrap').innerHTML =
+          '<div class="empty-state">Tidak bisa mengambil data saat ini. Coba klik Muat Ulang Data.</div>';
+      }
+    }
+
+    function applyFilter() {
+      const q = document.getElementById('searchInput').value.toLowerCase().trim();
+      const filtered = q
+        ? allRows.filter((row) => row.some((cell) => String(cell).toLowerCase().includes(q)))
+        : allRows;
+      renderTable(filtered);
+    }
+
+    document.getElementById('searchInput').addEventListener('input', applyFilter);
+    document.getElementById('refreshBtn').addEventListener('click', loadSheet);
+    loadSheet();
+  </script>
+</body>
+</html>

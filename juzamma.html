@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Juz 'Amma — Media Belajar & Hafalan</title>
+  <!-- Google Fonts untuk Arab & Latin yang estetik -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-cream: #fdfbf7;
+      --card-bg: #ffffff;
+      --primary: #1f5c4a;       /* Hijau emerald lembut */
+      --primary-light: #e9f3ef; /* Sage sangat muda */
+      --accent-gold: #c99738;   /* Emas hangat */
+      --text-main: #23302b;
+      --text-muted: #64756f;
+      --border: #e5e0d5;
+      --arab-size: 2rem;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-cream);
+      background-image: radial-gradient(#dfd7c5 0.7px, transparent 0.7px);
+      background-size: 18px 18px;
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #1f5c4a 0%, #2d7a63 100%);
+      color: #fff;
+      padding: 2rem 1.25rem 2.5rem;
+      text-align: center;
+      border-bottom: 4px solid var(--accent-gold);
+      position: relative;
+      box-shadow: 0 4px 20px rgba(31, 92, 74, 0.15);
+    }
+
+    .header-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 0.25rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.6rem;
+    }
+
+    header h1 {
+      font-size: 1.85rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      opacity: 0.92;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    /* Container */
+    .container {
+      max-width: 900px;
+      margin: -1.4rem auto 3rem;
+      padding: 0 1rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Last Read Banner */
+    #lastReadBanner {
+      display: none;
+      background: #fff9eb;
+      border: 1.5px solid var(--accent-gold);
+      border-radius: 14px;
+      padding: 0.85rem 1.15rem;
+      margin-bottom: 1.25rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      box-shadow: 0 4px 12px rgba(201, 151, 56, 0.1);
+    }
+
+    #lastReadBanner span {
+      font-size: 0.9rem;
+      color: #5c4312;
+      font-weight: 500;
+    }
+
+    #lastReadBanner button {
+      background: var(--accent-gold);
+      color: #fff;
+      border: none;
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    /* Search Bar */
+    .search-box {
+      background: var(--card-bg);
+      border-radius: 14px;
+      padding: 0.6rem 1rem;
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+      margin-bottom: 1.5rem;
+    }
+
+    .search-box input {
+      border: none;
+      outline: none;
+      width: 100%;
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: var(--text-main);
+      padding: 0.35rem 0.5rem;
+      background: transparent;
+    }
+
+    /* Grid Daftar Surah */
+    .surah-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .surah-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1rem 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+    }
+
+    .surah-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(31, 92, 74, 0.09);
+      background: var(--primary-light);
+    }
+
+    .surah-left {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .surah-number {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(31, 92, 74, 0.15);
+    }
+
+    .surah-info h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .surah-info p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .surah-arab-name {
+      font-family: 'Amiri Quran', serif;
+      font-size: 1.35rem;
+      color: var(--primary);
+    }
+
+    /* Halaman Detail Surah */
+    #surahDetail {
+      display: none;
+    }
+
+    .toolbar {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.75rem 1rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      position: sticky;
+      top: 0.75rem;
+      z-index: 10;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+    }
+
+    .btn {
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid rgba(31, 92, 74, 0.2);
+      padding: 0.45rem 0.9rem;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-gold {
+      background: #fff8e7;
+      color: #9e711d;
+      border-color: rgba(201, 151, 56, 0.4);
+    }
+
+    .btn-gold.active {
+      background: var(--accent-gold);
+      color: #fff;
+    }
+
+    .controls-right {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .surah-hero {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      border-top: 5px solid var(--accent-gold);
+      border-radius: 18px;
+      padding: 1.75rem 1.25rem;
+      text-align: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .surah-hero .hero-arab {
+      font-family: 'Amiri Quran', serif;
+      font-size: 2.3rem;
+      color: var(--primary);
+      margin-bottom: 0.2rem;
+    }
+
+    .surah-hero h2 {
+      font-size: 1.4rem;
+      color: var(--text-main);
+    }
+
+    .surah-hero .hero-meta {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    .bismillah {
+      font-family: 'Amiri Quran', serif;
+      font-size: 2rem;
+      color: var(--text-main);
+      margin-top: 1.2rem;
+      padding-top: 1rem;
+      border-top: 1px dashed var(--border);
+    }
+
+    /* Card Ayat */
+    .ayat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.35rem 1.25rem;
+      margin-bottom: 0.9rem;
+      transition: border-color 0.2s;
+    }
+
+    .ayat-card.bookmarked {
+      border: 1.5px solid var(--accent-gold);
+      background: #fffdf7;
+    }
+
+    .ayat-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .ayat-num {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+    }
+
+    .bookmark-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 0.25rem 0.65rem;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .bookmark-btn.saved {
+      background: var(--accent-gold);
+      color: #fff;
+      border-color: var(--accent-gold);
+    }
+
+    .ayat-arab {
+      font-family: 'Amiri Quran', serif;
+      font-size: var(--arab-size);
+      line-height: 2.35;
+      text-align: right;
+      direction: rtl;
+      color: #182b24;
+      margin-bottom: 1rem;
+    }
+
+    .ayat-terjemah {
+      font-size: 0.95rem;
+      color: #46544f;
+      border-top: 1px solid #f0ebe0;
+      padding-top: 0.75rem;
+      line-height: 1.65;
+    }
+
+    body.hide-translation .ayat-terjemah {
+      display: none;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.5rem; }
+      .ayat-arab { line-height: 2.15; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-badge">Media Belajar & Hafalan</div>
+    <h1>Juz 'Amma</h1>
+    <p>Kumpulan surah Juz 30 lengkap dengan terjemahan Bahasa Indonesia untuk menemani proses muroja'ah dan hafalan.</p>
+  </header>
+
+  <main class="container">
+    <!-- Banner Terakhir Dibaca -->
+    <div id="lastReadBanner">
+      <span id="lastReadText">Terakhir ditandai: —</span>
+      <button onclick="openLastRead()">Lanjutkan</button>
+    </div>
+
+    <!-- Tampilan Daftar Surah -->
+    <section id="surahListSection">
+      <div class="search-box">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Cari nama surah (contoh: An-Naba, Al-Ikhlas)..."
+          oninput="filterSurah()"
+        />
+      </div>
+      <div id="surahGrid" class="surah-grid">
+        <div class="loading">Memuat daftar surah Juz 'Amma...</div>
+      </div>
+    </section>
+
+    <!-- Tampilan Isi Surah -->
+    <section id="surahDetail">
+      <div class="toolbar">
+        <button class="btn" onclick="backToList()">← Daftar Surah</button>
+        <div class="controls-right">
+          <button class="btn" onclick="changeFontSize(-0.2)" title="Perkecil huruf Arab">A-</button>
+          <button class="btn" onclick="changeFontSize(0.2)" title="Perbesar huruf Arab">A+</button>
+          <button class="btn btn-gold" id="toggleTransBtn" onclick="toggleTranslation()">
+            Sembunyikan Arti
+          </button>
+        </div>
+      </div>
+
+      <div id="surahContent"></div>
+    </section>
+  </main>
+
+  <footer>
+    Sumber teks Al-Qur'an & Terjemahan Kemenag RI via EQuran.id API • Semoga Allah mudahkan hafalan kita semua.
+  </footer>
+
+  <script>
+    let allJuzAmma = [];
+    let currentArabSize = 2;
+    let currentSurahNumber = null;
+
+    // 1. Ambil daftar surah (78 sampai 114 adalah Juz 'Amma)
+    async function loadSurahList() {
+      const grid = document.getElementById('surahGrid');
+      try {
+        const res = await fetch('https://equran.id/api/v2/surat');
+        const json = await res.json();
+        allJuzAmma = json.data.filter(s => s.nomor >= 78 && s.nomor <= 114);
+        renderSurahGrid(allJuzAmma);
+        checkLastRead();
+      } catch (err) {
+        grid.innerHTML = `<div class="loading">Gagal memuat data. Pastikan perangkat terhubung ke internet lalu muat ulang halaman.</div>`;
+      }
+    }
+
+    function renderSurahGrid(list) {
+      const grid = document.getElementById('surahGrid');
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="loading">Surah tidak ditemukan.</div>`;
+        return;
+      }
+      grid.innerHTML = list.map(s => `
+        <div class="surah-card" onclick="openSurah(${s.nomor})">
+          <div class="surah-left">
+            <div class="surah-number">${s.nomor}</div>
+            <div class="surah-info">
+              <h3>${s.namaLatin}</h3>
+              <p>${s.arti} • ${s.jumlahAyat} ayat</p>
+            </div>
+          </div>
+          <div class="surah-arab-name">${s.nama}</div>
+        </div>
+      `).join('');
+    }
+
+    function filterSurah() {
+      const q = document.getElementById('searchInput').value.toLowerCase().trim();
+      const filtered = allJuzAmma.filter(s =>
+        s.namaLatin.toLowerCase().includes(q) ||
+        s.arti.toLowerCase().includes(q) ||
+        String(s.nomor) === q
+      );
+      renderSurahGrid(filtered);
+    }
+
+    // 2. Buka detail surah
+    async function openSurah(nomor, scrollToAyat = null) {
+      currentSurahNumber = nomor;
+      document.getElementById('surahListSection').style.display = 'none';
+      document.getElementById('lastReadBanner').style.display = 'none';
+      document.getElementById('surahDetail').style.display = 'block';
+
+      const content = document.getElementById('surahContent');
+      content.innerHTML = `<div class="loading">Memuat ayat...</div>`;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      try {
+        const res = await fetch(`https://equran.id/api/v2/surat/${nomor}`);
+        const json = await res.json();
+        const s = json.data;
+        const saved = getSavedBookmark();
+
+        let html = `
+          <div class="surah-hero">
+            <div class="hero-arab">${s.nama}</div>
+            <h2>${s.namaLatin}</h2>
+            <div class="hero-meta">${s.arti} • ${s.tempatTurun} • ${s.jumlahAyat} Ayat</div>
+            <div class="bismillah">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+          </div>
+        `;
+
+        s.ayat.forEach(a => {
+          const isSaved = saved && saved.nomor === s.nomor && saved.ayat === a.nomorAyat;
+          html += `
+            <div class="ayat-card ${isSaved ? 'bookmarked' : ''}" id="ayat-${a.nomorAyat}">
+              <div class="ayat-header">
+                <span class="ayat-num">Ayat ${a.nomorAyat}</span>
+                <button
+                  class="bookmark-btn ${isSaved ? 'saved' : ''}"
+                  onclick="saveBookmark(${s.nomor}, '${s.namaLatin}', ${a.nomorAyat})"
+                >
+                  ${isSaved ? '★ Ditandai' : '☆ Tandai'}
+                </button>
+              </div>
+              <div class="ayat-arab">${a.teksArab}</div>
+              <div class="ayat-terjemah">${a.teksIndonesia}</div>
+            </div>
+          `;
+        });
+
+        content.innerHTML = html;
+
+        if (scrollToAyat) {
+          setTimeout(() => {
+            const el = document.getElementById(`ayat-${scrollToAyat}`);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }, 150);
+        }
+      } catch (err) {
+        content.innerHTML = `<div class="loading">Gagal memuat ayat. Silakan coba lagi.</div>`;
+      }
+    }
+
+    function backToList() {
+      document.getElementById('surahDetail').style.display = 'none';
+      document.getElementById('surahListSection').style.display = 'block';
+      checkLastRead();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 3. Pengaturan Tampilan (Sembunyikan Arti & Ukuran Huruf)
+    function toggleTranslation() {
+      document.body.classList.toggle('hide-translation');
+      const isHidden = document.body.classList.contains('hide-translation');
+      const btn = document.getElementById('toggleTransBtn');
+      btn.textContent = isHidden ? 'Tampilkan Arti' : 'Sembunyikan Arti';
+      btn.classList.toggle('active', isHidden);
+    }
+
+    function changeFontSize(delta) {
+      currentArabSize = Math.min(3.2, Math.max(1.4, currentArabSize + delta));
+      document.documentElement.style.setProperty('--arab-size', `${currentArabSize}rem`);
+    }
+
+    // 4. Fitur Bookmark / Terakhir Dibaca (localStorage)
+    function getSavedBookmark() {
+      try {
+        return JSON.parse(localStorage.getItem('juzamma_bookmark'));
+      } catch {
+        return null;
+      }
+    }
+
+    function saveBookmark(nomor, namaLatin, ayat) {
+      const data = { nomor, namaLatin, ayat };
+      localStorage.setItem('juzamma_bookmark', JSON.stringify(data));
+      openSurah(nomor); // refresh status tanda bintang
+    }
+
+    function checkLastRead() {
+      const saved = getSavedBookmark();
+      const banner = document.getElementById('lastReadBanner');
+      if (saved) {
+        document.getElementById('lastReadText').textContent =
+          `Terakhir ditandai: QS. ${saved.namaLatin} ayat ${saved.ayat}`;
+        banner.style.display = 'flex';
+      } else {
+        banner.style.display = 'none';
+      }
+    }
+
+    function openLastRead() {
+      const saved = getSavedBookmark();
+      if (saved) openSurah(saved.nomor, saved.ayat);
+    }
+
+    // Jalankan saat halaman dibuka
+    loadSurahList();
+  </script>
+</body>
+</html>

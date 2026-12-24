@@ -3,358 +3,301 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Report Belajar — Sabila Course</title>
+  <title>Sabila Course — Portal Belajar & Tagihan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
   <style>
+    :root {
+      --bg: #f7f4ec;
+      --card: #ffffff;
+      --emerald-deep: #144536;
+      --emerald: #1f634d;
+      --sage: #e6f0eb;
+      --gold: #b8892e;
+      --gold-soft: #f7efd9;
+      --text: #1c2c26;
+      --muted: #5a6d65;
+      --border: #dfd6c3;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: system-ui, -apple-system, sans-serif;
-      background: #f4f6f5;
-      margin: 0;
-      padding: 20px;
-      color: #1f2937;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 25% 25%, rgba(24, 99, 77, 0.06) 1.5px, transparent 1.5px),
+        radial-gradient(circle at 75% 75%, rgba(184, 137, 46, 0.07) 1.5px, transparent 1.5px);
+      background-size: 28px 28px;
+      color: var(--text);
+      min-height: 100vh;
     }
-    .container { max-width: 720px; margin: 0 auto; }
-    .header {
-      background: #0f766e;
+    header {
+      background:
+        radial-gradient(circle at top right, rgba(235, 198, 118, 0.16), transparent 45%),
+        linear-gradient(160deg, var(--emerald-deep), var(--emerald));
       color: #fff;
-      padding: 20px;
-      border-radius: 12px;
-      margin-bottom: 16px;
+      padding: 2rem 1.25rem 3rem;
+      text-align: center;
+      border-bottom: 3px solid var(--gold);
+      position: relative;
+      overflow: hidden;
     }
-    .header h1 { margin: 0 0 6px; font-size: 22px; }
-    .header p { margin: 0; opacity: 0.92; font-size: 14px; }
-    .box {
-      background: #fff;
-      padding: 16px;
-      border-radius: 12px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-      margin-bottom: 14px;
+    header::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -24px;
+      transform: translateX(-50%);
+      width: 220px;
+      height: 48px;
+      background: var(--bg);
+      border-top-left-radius: 120px;
+      border-top-right-radius: 120px;
+      border-top: 2px solid rgba(184, 137, 46, 0.55);
     }
-    input {
-      width: 100%;
-      box-sizing: border-box;
-      padding: 12px 14px;
-      font-size: 16px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      margin-bottom: 10px;
-      background: #fff;
-    }
-    button.btn-primary {
-      width: 100%;
-      padding: 12px;
-      font-size: 16px;
-      font-weight: 600;
-      background: #0f766e;
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-    .label-small {
-      display: block;
-      font-size: 13px;
-      font-weight: 700;
-      color: #374151;
-      margin: 12px 0 6px;
-    }
-    .chip-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .chip {
-      padding: 8px 14px;
-      border-radius: 999px;
-      border: 1px solid #0f766e;
+    .logo-banner-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       background: #ffffff;
-      color: #0f766e;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
+      padding: 8px 14px;
+      border-radius: 18px;
+      border: 2px solid #f3d796;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16);
+      margin-bottom: 0.7rem;
     }
-    .chip.active {
-      background: #0f766e;
-      color: #ffffff;
+    .sabila-logo-img {
+      display: block;
+      width: auto;
+      max-width: 220px;
+      height: 92px;
+      object-fit: contain;
     }
-    .summary {
-      background: #ecfdf5;
-      border: 1px solid #a7f3d0;
-      padding: 16px;
-      border-radius: 12px;
-      margin-bottom: 14px;
+    .arabic-mark {
+      font-family: 'Amiri', serif;
+      font-size: 1.45rem;
+      color: #f3d796;
+      margin-bottom: 0.25rem;
     }
-    .summary-total {
-      font-size: 22px;
-      font-weight: 800;
-      color: #065f46;
-      margin-top: 6px;
+    .pill-islamic {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.78rem;
+      padding: 0.28rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(243, 215, 150, 0.45);
+      color: #fff8e7;
+      margin-bottom: 0.6rem;
     }
-    .card {
-      background: #fff;
-      padding: 16px;
-      border-radius: 12px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-      margin-bottom: 12px;
-      border-left: 5px solid #0f766e;
-    }
-    .top-row {
+    header h1 { font-size: 1.85rem; font-weight: 700; margin-bottom: 0.35rem; }
+    header p { max-width: 560px; margin: 0 auto; font-size: 0.94rem; opacity: 0.94; }
+    .sabila-nav {
       display: flex;
-      justify-content: space-between;
-      gap: 8px;
+      gap: 0.5rem;
       flex-wrap: wrap;
-      margin-bottom: 8px;
+      justify-content: center;
+      margin-top: 1.2rem;
+      position: relative;
+      z-index: 2;
     }
-    .tanggal { font-weight: 700; color: #0f766e; }
-    .harga { font-weight: 700; color: #111827; }
-    .row { margin: 5px 0; font-size: 14px; line-height: 1.45; }
-    .empty {
-      background: #fff;
-      padding: 16px;
-      border-radius: 12px;
-      color: #64748b;
+    .sabila-nav a {
+      text-decoration: none;
+      padding: 0.48rem 1rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--emerald-deep);
+      background: var(--sage);
+      border: 1px solid rgba(243, 215, 150, 0.55);
     }
+    .sabila-nav a.active {
+      background: var(--gold);
+      color: #fff;
+      border-color: #f3d796;
+    }
+    main {
+      max-width: 900px;
+      margin: 0.7rem auto 1.6rem;
+      padding: 0 1rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.1rem;
+    }
+    .menu-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.4rem 1.35rem;
+      text-decoration: none;
+      color: inherit;
+      position: relative;
+      box-shadow: 0 6px 20px rgba(20, 69, 54, 0.05);
+    }
+    .menu-card::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border-radius: 15px;
+      border: 1px dashed rgba(184, 137, 46, 0.35);
+      pointer-events: none;
+    }
+    .card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.6rem; }
+    .diamond {
+      width: 11px; height: 11px; background: var(--gold);
+      transform: rotate(45deg); border-radius: 2px; opacity: 0.85; flex-shrink: 0;
+    }
+    .menu-card h2 { font-size: 1.16rem; color: var(--emerald-deep); margin-bottom: 0.4rem; }
+    .menu-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
+    .tag {
+      display: inline-block; margin-top: 0.95rem; font-size: 0.79rem; font-weight: 700;
+      color: #875d12; background: var(--gold-soft); border: 1px solid rgba(184, 137, 46, 0.35);
+      padding: 0.28rem 0.75rem; border-radius: 999px;
+    }
+    .profile-sabila {
+      max-width: 900px;
+      margin: 0 auto 2.2rem;
+      padding: 1.5rem 1.4rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--emerald);
+      border-radius: 20px;
+      box-shadow: 0 6px 22px rgba(20, 69, 54, 0.05);
+    }
+    .profile-header {
+      text-align: center;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.95rem;
+      border-bottom: 1px dashed var(--border);
+    }
+    .profile-tagline { font-size: 0.96rem; font-weight: 600; color: var(--gold); margin-top: 0.2rem; }
+    .founder-note { margin-top: 0.45rem; font-size: 0.9rem; color: var(--muted); }
+    .founder-note strong { color: var(--emerald-deep); }
+    .vm-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .vm-box { background: var(--bg); border: 1px solid var(--border); border-radius: 16px; padding: 1rem 1.15rem; }
+    .vm-box h3 { font-size: 0.98rem; color: var(--emerald-deep); margin-bottom: 0.5rem; }
+    .vm-box ol { padding-left: 1.15rem; font-size: 0.89rem; line-height: 1.65; }
+    .sabila-pillars-title {
+      display: flex; align-items: center; gap: 0.6rem;
+      font-size: 1rem; color: var(--emerald-deep); margin-bottom: 0.8rem;
+    }
+    .pillars-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.85rem; margin-bottom: 1.2rem;
+    }
+    .pillar-card {
+      background: #fbfaf6; border: 1px solid rgba(184, 137, 46, 0.35);
+      border-radius: 16px; padding: 1rem;
+    }
+    .pillar-card h4 { font-size: 0.95rem; color: var(--emerald); margin-bottom: 0.35rem; }
+    .pillar-card p { font-size: 0.86rem; color: var(--muted); line-height: 1.6; }
+    .talaqqi-quote {
+      padding: 0.95rem 1.15rem; background: var(--sage);
+      border-left: 4px solid var(--gold); border-radius: 0 14px 14px 0;
+      font-size: 0.9rem; font-style: italic; color: var(--emerald-deep); line-height: 1.65;
+    }
+    footer { text-align: center; padding: 0 1rem 2.2rem; font-size: 0.83rem; color: var(--muted); }
+    @media (max-width: 600px) { .sabila-logo-img { height: 74px; } }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="header">
-      <h1>Sabila Course</h1>
-      <p>Riwayat Progres Belajar Harian & Rekap Tagihan Bulanan</p>
+  <header>
+    <div class="logo-banner-box">
+      <img src="2.png" alt="Logo Sabila Course" class="sabila-logo-img" />
+    </div>
+    <div class="arabic-mark">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+    <div class="pill-islamic">✦ Portal Pembelajaran &amp; Administrasi</div>
+    <h1>Sabila Course</h1>
+    <p>Ruang muroja'ah Juz 'Amma, tes hafalan, serta rekap laporan dan tagihan dalam satu tautan.</p>
+    <nav class="sabila-nav">
+      <a href="index.html" class="active">Beranda</a>
+      <a href="juzamma.html">Juz 'Amma</a>
+      <a href="tagihan.html">Tagihan &amp; Laporan</a>
+    </nav>
+  </header>
+
+  <main>
+    <a class="menu-card" href="juzamma.html">
+      <div class="card-top">
+        <span style="font-size:0.78rem;font-weight:700;color:var(--emerald);">JUZ 30</span>
+        <span class="diamond"></span>
+      </div>
+      <h2>Juz 'Amma &amp; Tes Hafalan</h2>
+      <p>Daftar surah An-Naba' sampai An-Nas, atur ukuran huruf Arab, sembunyikan arti, atau sembunyikan ayat saat menyimak.</p>
+      <span class="tag">Buka Halaman →</span>
+    </a>
+
+    <a class="menu-card" href="tagihan.html">
+      <div class="card-top">
+        <span style="font-size:0.78rem;font-weight:700;color:var(--emerald);">REKAP &amp; BAYARAN</span>
+        <span class="diamond"></span>
+      </div>
+      <h2>Tagihan &amp; Laporan Mengaji</h2>
+      <p>Pantau catatan pertemuan, total bayaran, dan koneksi data Excel online yang sudah terpasang.</p>
+      <span class="tag">Buka Halaman →</span>
+    </a>
+  </main>
+
+  <section class="profile-sabila" id="tentang-sabila">
+    <div class="profile-header">
+      <h2>Tentang Sabila Course</h2>
+      <p class="profile-tagline">“Sarana Bimbingan Ilmu untuk Anak”</p>
+      <p class="founder-note">Founder: <strong>Sa'adatul Ashfiya, M.H.</strong></p>
     </div>
 
-    <div class="box">
-      <label for="queryInput" class="label-small" style="margin-top:0;">Ketik Nama Anak atau ID Santri</label>
-      <input
-        id="queryInput"
-        type="text"
-        placeholder="Contoh: Kirana, Kirana 1, atau Zalika"
-        onkeydown="if(event.key==='Enter') cariSantri()"
-      />
-      <button type="button" class="btn-primary" onclick="cariSantri()">Lihat Progres & Tagihan</button>
-
-      <div id="santriArea" style="display:none;">
-        <span class="label-small">Pilih Santri</span>
-        <div id="santriChips" class="chip-group"></div>
-
-        <span class="label-small">Filter Bulan</span>
-        <div id="bulanChips" class="chip-group"></div>
+    <div class="vm-grid">
+      <div class="vm-box">
+        <h3>Visi</h3>
+        <ol>
+          <li>Sebagai alternatif jalan untuk mengantarkan para peserta didik menuju <em>Shirathal Mustaqim</em>, yakni jalan utama yang tepat menuju Allah Swt.</li>
+          <li>Membangun kecerdasan intelektual di atas pondasi (kecerdasan) spiritual.</li>
+        </ol>
+      </div>
+      <div class="vm-box">
+        <h3>Misi</h3>
+        <ol>
+          <li>Mendampingi murid dalam pembelajaran Ilmu Pengetahuan, membimbing mereka dalam peribadatan, serta mengajak mereka untuk mensyukuri nikmat fisik.</li>
+          <li>Seluruh aktivitas direalisasikan melalui SABILA.</li>
+        </ol>
       </div>
     </div>
 
-    <div id="hasil"></div>
-  </div>
+    <div class="sabila-pillars-title">
+      <span class="diamond"></span>
+      <h3>Tentang SABILA</h3>
+    </div>
 
-  <script>
-    const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSh6tYnEjb2ANT6O4n_TBUqXDBkbynasdPsKYR-Nrw3q_Lxv10ZilRMlCMekoLYEzavvgkQsIidDCig/pub?gid=0&single=true&output=csv";
+    <div class="pillars-grid">
+      <article class="pillar-card">
+        <h4>Olah Fikir</h4>
+        <p>Dengan mengolah fikir, seseorang niscaya dapat memaksimalkan fungsi otak. Sebagai alat untuk mengolah ilmu pengetahuan dan teknologi, puncaknya untuk memahami wahyu ilahi.</p>
+      </article>
+      <article class="pillar-card">
+        <h4>Olah Dzikir</h4>
+        <p>Dengan mengolah dzikir, seseorang niscaya dapat mengetahui dan memaksimalkan fungsi hati. Sebagai perangkat utama dari jasad manusia, yang jika ia baik, maka akan baik pula anggota seluruh tubuhnya.</p>
+      </article>
+      <article class="pillar-card">
+        <h4>Olah Raga</h4>
+        <p>Dengan mengolah raga, seseorang niscaya dapat memaksimalkan fungsi tubuh. Sebagai sarana untuk mempelajari ilmu dan beribadah.</p>
+      </article>
+    </div>
 
-    let semuaRows = [];
-    let daftarIdCocok = [];
-    let idAktif = "";
-    let bulanAktif = "ALL";
+    <blockquote class="talaqqi-quote">
+      “Otak, hati, dan seluruh anggota tubuh menjadi elemen seorang murid yang berusaha dioptimalkan seorang guru melalui metode pembelajaran <em>talaqqi</em> atau <em>face to face</em>.”
+    </blockquote>
+  </section>
 
-    const rupiah = (n) =>
-      new Intl.NumberFormat("id-ID", {
-        style: "currency",
-        currency: "IDR",
-        maximumFractionDigits: 0
-      }).format(n);
-
-    function norm(s) {
-      return String(s || "").trim().toLowerCase().replace(/\s+/g, " ");
-    }
-
-    function parseCSV(text) {
-      const rows = [];
-      let row = [], val = "", inQuotes = false;
-      for (let i = 0; i < text.length; i++) {
-        const ch = text[i], next = text[i + 1];
-        if (ch === '"' && inQuotes && next === '"') { val += '"'; i++; }
-        else if (ch === '"') { inQuotes = !inQuotes; }
-        else if (ch === ',' && !inQuotes) { row.push(val.trim()); val = ""; }
-        else if ((ch === '\n' || ch === '\r') && !inQuotes) {
-          if (ch === '\r' && next === '\n') i++;
-          row.push(val.trim());
-          if (row.some(cell => cell !== "")) rows.push(row);
-          row = []; val = "";
-        } else { val += ch; }
-      }
-      if (val.length || row.length) { row.push(val.trim()); rows.push(row); }
-      const headers = rows.shift().map(h => norm(h));
-      return rows.map(r => Object.fromEntries(headers.map((h, idx) => [h, (r[idx] || "").trim()])));
-    }
-
-    function ambilBulan(tgl) {
-      const s = String(tgl || "").trim();
-      const iso = s.match(/^(\d{4}-\d{2})/);
-      if (iso) return iso[1];
-      const dmy = s.match(/^\d{1,2}[\/\-](\d{1,2})[\/\-](\d{4})/);
-      if (dmy) return `${dmy[3]}-${dmy[2].padStart(2, "0")}`;
-      return "Lainnya";
-    }
-
-    function labelBulan(ym) {
-      if (ym === "ALL") return "Semua Bulan";
-      const [y, m] = ym.split("-");
-      const nama = {
-        "01": "Jan", "02": "Feb", "03": "Mar", "04": "Apr",
-        "05": "Mei", "06": "Jun", "07": "Jul", "08": "Agu",
-        "09": "Sep", "10": "Okt", "11": "Nov", "12": "Des"
-      };
-      return `${nama[m] || m} ${y}`;
-    }
-
-    function parseTarif(raw) {
-      return Number(String(raw || "0").replace(/[^\d]/g, "")) || 0;
-    }
-
-    async function muatCSV() {
-      const baseUrl = CSV_URL + (CSV_URL.includes("?") ? "&" : "?") + "t=" + Date.now();
-      const candidates = [
-        baseUrl,
-        "https://api.allorigins.win/raw?url=" + encodeURIComponent(baseUrl)
-      ];
-
-      let lastError = null;
-      for (const url of candidates) {
-        try {
-          const res = await fetch(url, { cache: "no-store" });
-          if (!res.ok) throw new Error("HTTP " + res.status);
-          const text = await res.text();
-          if (text.trim().startsWith("<!DOCTYPE") || text.includes("<html")) {
-            throw new Error("Bukan CSV (cek Publish to web)");
-          }
-          return parseCSV(text);
-        } catch (e) {
-          lastError = e;
-        }
-      }
-      throw lastError || new Error("Gagal memuat CSV");
-    }
-
-    async function cariSantri() {
-      const q = norm(document.getElementById("queryInput").value);
-      const hasil = document.getElementById("hasil");
-      const santriArea = document.getElementById("santriArea");
-
-      if (!q) {
-        santriArea.style.display = "none";
-        hasil.innerHTML = `<div class="empty">Ketik nama anak atau ID santri terlebih dahulu.</div>`;
-        return;
-      }
-
-      hasil.innerHTML = `<div class="empty">Memuat data dari Google Sheets...</div>`;
-
-      try {
-        semuaRows = await muatCSV();
-
-        const cocokId = semuaRows.filter(r => norm(r.id) === q);
-        const kandidat = cocokId.length ? cocokId : semuaRows.filter(r => norm(r.nama).includes(q));
-
-        if (!kandidat.length) {
-          santriArea.style.display = "none";
-          hasil.innerHTML = `<div class="empty">Data untuk "<strong>${q}</strong>" belum ditemukan.</div>`;
-          return;
-        }
-
-        const mapSantri = new Map();
-        kandidat.forEach(r => {
-          const key = norm(r.id) || norm(r.nama);
-          if (!mapSantri.has(key)) {
-            mapSantri.set(key, { key, id: r.id || r.nama, nama: r.nama || r.id });
-          }
-        });
-
-        daftarIdCocok = [...mapSantri.values()];
-        idAktif = daftarIdCocok[0].key;
-        bulanAktif = "ALL";
-
-        santriArea.style.display = "block";
-        renderChips();
-        renderHasil();
-      } catch (err) {
-        santriArea.style.display = "none";
-        hasil.innerHTML = `<div class="empty">Gagal memuat Google Sheets (${err.message || "cek publish CSV"}).</div>`;
-      }
-    }
-
-    function getRowsSantriAktif() {
-      return semuaRows
-        .filter(r => (norm(r.id) || norm(r.nama)) === idAktif)
-        .sort((a, b) => String(b.tanggal || "").localeCompare(String(a.tanggal || "")));
-    }
-
-    function renderChips() {
-      const santriChips = document.getElementById("santriChips");
-      santriChips.innerHTML = daftarIdCocok.map(s => `
-        <button
-          type="button"
-          class="chip ${s.key === idAktif ? "active" : ""}"
-          onclick="pilihSantri('${s.key.replace(/'/g, "\\'")}')"
-        >${s.nama} (${s.id})</button>
-      `).join("");
-
-      const rowsSantri = getRowsSantriAktif();
-      const bulanList = ["ALL", ...new Set(rowsSantri.map(r => ambilBulan(r.tanggal)))];
-      if (!bulanList.includes(bulanAktif)) bulanAktif = "ALL";
-
-      const bulanChips = document.getElementById("bulanChips");
-      bulanChips.innerHTML = bulanList.map(b => {
-        const jumlah = b === "ALL"
-          ? rowsSantri.length
-          : rowsSantri.filter(r => ambilBulan(r.tanggal) === b).length;
-        return `
-          <button
-            type="button"
-            class="chip ${b === bulanAktif ? "active" : ""}"
-            onclick="pilihBulan('${b}')"
-          >${labelBulan(b)} (${jumlah}x)</button>
-        `;
-      }).join("");
-    }
-
-    function pilihSantri(key) {
-      idAktif = key;
-      bulanAktif = "ALL";
-      renderChips();
-      renderHasil();
-    }
-
-    function pilihBulan(bulan) {
-      bulanAktif = bulan;
-      renderChips();
-      renderHasil();
-    }
-
-    function renderHasil() {
-      const rowsSantri = getRowsSantriAktif();
-      if (!rowsSantri.length) return;
-
-      const daftar = bulanAktif === "ALL"
-        ? rowsSantri
-        : rowsSantri.filter(r => ambilBulan(r.tanggal) === bulanAktif);
-
-      const totalTagihan = daftar.reduce((sum, r) => sum + parseTarif(r.tarif), 0);
-      const profil = rowsSantri[0];
-
-      document.getElementById("hasil").innerHTML = `
-        <div class="summary">
-          <div><strong>${profil.nama}</strong> — ID: <strong>${profil.id}</strong></div>
-          <div class="row">Periode: <strong>${labelBulan(bulanAktif)}</strong> · Jumlah pertemuan: <strong>${daftar.length}x</strong></div>
-          <div class="summary-total">Total Tagihan: ${rupiah(totalTagihan)}</div>
-        </div>
-        ${daftar.map(item => `
-          <div class="card">
-            <div class="top-row">
-              <div class="tanggal">${item.hari ? item.hari + ", " : ""}${item.tanggal}</div>
-              <div class="harga">${rupiah(parseTarif(item.tarif))}</div>
-            </div>
-            <div class="row"><strong>Materi:</strong> ${item.materi || "-"}</div>
-            <div class="row"><strong>Hafalan:</strong> ${item.hafalan || "-"}</div>
-            <div class="row"><strong>Catatan:</strong> ${item.catatan || "-"}</div>
-          </div>
-        `).join("")}
-      `;
-    }
-  </script>
+  <footer>
+    Sabila Course • Founder: Sa'adatul Ashfiya, M.H.
+  </footer>
 </body>
 </html>

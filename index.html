@@ -47,12 +47,6 @@
       background-size: 96px 96px;
     }
 
-    body[data-motif="medium"] { --motif-alpha: 0.1; }
-    body[data-motif="none"] {
-      --motif-alpha: 0;
-      background-image: none;
-    }
-
     .topbar {
       background: linear-gradient(180deg, var(--emerald-950) 0%, var(--emerald-800) 100%);
       color: #fff;
@@ -77,7 +71,7 @@
 
     .topbar-inner {
       position: relative;
-      max-width: 920px;
+      max-width: 960px;
       margin: 0 auto;
       padding: 2.3rem 1.25rem 2rem;
       text-align: center;
@@ -135,9 +129,11 @@
       border: 1px solid rgba(228, 197, 124, 0.35);
     }
 
-    .nav-pills button {
+    .nav-pills button,
+    .nav-pills a {
       border: 0;
       background: transparent;
+      text-decoration: none;
       cursor: pointer;
       color: rgba(255, 255, 255, 0.88);
       font-family: inherit;
@@ -148,14 +144,16 @@
       transition: background 0.2s ease, color 0.2s ease;
     }
 
-    .nav-pills button:hover { color: var(--gold-300); }
+    .nav-pills button:hover,
+    .nav-pills a:hover { color: var(--gold-300); }
+
     .nav-pills button.active {
       background: var(--gold-300);
       color: var(--emerald-950);
     }
 
     .container {
-      max-width: 920px;
+      max-width: 960px;
       margin: 0 auto;
       padding: 2rem 1.25rem 3.5rem;
     }
@@ -172,6 +170,8 @@
 
     .mushaf-card {
       display: block;
+      width: 100%;
+      text-align: left;
       text-decoration: none;
       color: inherit;
       background: var(--surface);
@@ -179,6 +179,8 @@
       border-radius: 16px;
       padding: 1.45rem;
       position: relative;
+      cursor: pointer;
+      font-family: inherit;
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
@@ -226,9 +228,10 @@
       font-size: 0.84rem;
       font-weight: 600;
       color: var(--emerald-800);
+      text-decoration: none;
     }
 
-    .profile-panel {
+    .profile-panel, .sheet-panel {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 18px;
@@ -237,7 +240,7 @@
       box-shadow: 0 10px 28px rgba(14, 51, 40, 0.05);
     }
 
-    .profile-panel::before {
+    .profile-panel::before, .sheet-panel::before {
       content: "";
       position: absolute;
       top: 0;
@@ -317,68 +320,107 @@
       color: var(--emerald-950);
     }
 
-    .preview-box {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 1.6rem;
-    }
-
-    .preview-box h2 { color: var(--emerald-950); font-size: 1.25rem; margin-bottom: 0.45rem; }
-    .preview-box p { color: var(--ink-soft); font-size: 0.92rem; line-height: 1.65; margin-bottom: 1rem; }
-
-    .control-dock {
-      position: fixed;
-      left: 50%;
-      bottom: 14px;
-      transform: translateX(-50%);
-      z-index: 50;
+    /* Tagihan & Laporan Table Styles */
+    .toolbar {
       display: flex;
       flex-wrap: wrap;
+      gap: 0.7rem;
       align-items: center;
-      justify-content: center;
-      gap: 0.4rem;
-      padding: 0.45rem 0.7rem;
-      border-radius: 999px;
-      background: rgba(14, 51, 40, 0.94);
-      color: #fff;
-      border: 1px solid rgba(228, 197, 124, 0.5);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
-      font-size: 0.78rem;
+      justify-content: space-between;
+      margin-bottom: 1rem;
     }
 
-    .control-dock button {
-      border: 1px solid rgba(228, 197, 124, 0.35);
-      background: rgba(255, 255, 255, 0.1);
-      color: #fff;
-      border-radius: 999px;
-      padding: 0.28rem 0.68rem;
-      cursor: pointer;
+    .search-box {
+      flex: 1;
+      min-width: 220px;
+      padding: 0.65rem 0.95rem;
+      border: 1px solid var(--line);
+      border-radius: 10px;
       font-family: inherit;
-      font-size: 0.76rem;
-      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--ink);
+      background: #fcfaf5;
     }
 
-    .control-dock button.is-on {
-      background: var(--gold-300);
-      color: var(--emerald-950);
-      border-color: var(--gold-300);
+    .search-box:focus {
+      outline: none;
+      border-color: var(--gold-600);
+    }
+
+    .btn-refresh {
+      padding: 0.65rem 1.05rem;
+      border: 1px solid var(--gold-600);
+      background: var(--emerald-800);
+      color: #fff;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-refresh:hover { background: var(--emerald-950); }
+
+    .status-text {
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+      margin-bottom: 0.85rem;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      text-align: left;
+    }
+
+    thead {
+      background: var(--emerald-950);
+      color: #fff;
+    }
+
+    th, td {
+      padding: 0.78rem 0.9rem;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+
+    th {
+      font-weight: 600;
+      color: var(--gold-300);
+    }
+
+    tbody tr:nth-child(even) { background: #fbf9f3; }
+    tbody tr:hover { background: var(--emerald-100); }
+
+    .empty-state {
+      padding: 2rem;
+      text-align: center;
+      color: var(--ink-soft);
+      font-size: 0.9rem;
     }
 
     footer {
       text-align: center;
-      padding: 0 1.25rem 4.8rem;
+      padding: 0 1.25rem 2.5rem;
       font-size: 0.83rem;
       color: var(--ink-soft);
     }
 
     @media (max-width: 600px) {
       .logo-frame img { height: 72px; }
-      .profile-panel { padding: 1.4rem 1.1rem; }
+      .profile-panel, .sheet-panel { padding: 1.4rem 1.1rem; }
     }
   </style>
 </head>
-<body data-motif="subtle">
+<body>
   <header class="topbar">
     <div class="topbar-inner">
       <div class="logo-frame">
@@ -386,6 +428,7 @@
           id="sabilaLogo"
           src="2.png"
           alt="Logo Sabila Course - Sarana Bimbingan Ilmu untuk Anak"
+          onerror="this.onerror=null;this.src=fallbackSvg;"
         />
       </div>
       <div class="basmala">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
@@ -393,16 +436,27 @@
       <p>Ruang muroja'ah Juz 'Amma, tes hafalan, serta rekap laporan dan tagihan dalam satu tautan.</p>
       <nav class="nav-pills" aria-label="Navigasi Portal">
         <button type="button" class="active" data-tab="beranda">Beranda</button>
-        <button type="button" data-tab="juzamma">Juz 'Amma</button>
         <button type="button" data-tab="tagihan">Tagihan &amp; Laporan</button>
+        <a href="juzamma.html">Juz 'Amma</a>
         <button type="button" data-tab="profil">Tentang SABILA</button>
       </nav>
     </div>
   </header>
 
   <main class="container">
+    <!-- TAB 1: BERANDA -->
     <section class="tab-panel active" id="tab-beranda">
       <div class="menu-grid">
+        <button type="button" class="mushaf-card" data-jump="tagihan">
+          <div class="card-kicker">
+            <span>Rekap &amp; Bayaran</span>
+            <span>❖</span>
+          </div>
+          <h2>Tagihan &amp; Laporan Mengaji</h2>
+          <p>Pantau catatan pertemuan, total bayaran, dan data Google Sheets secara langsung tanpa pindah halaman.</p>
+          <span class="card-cta">Buka Rekap →</span>
+        </button>
+
         <a class="mushaf-card" href="juzamma.html">
           <div class="card-kicker">
             <span>Juz 30</span>
@@ -410,21 +464,11 @@
           </div>
           <h2>Juz 'Amma &amp; Tes Hafalan</h2>
           <p>Daftar surah An-Naba' sampai An-Nas, atur ukuran huruf Arab, sembunyikan arti, atau sembunyikan ayat saat menyimak.</p>
-          <span class="card-cta">Buka Halaman →</span>
-        </a>
-
-        <a class="mushaf-card" href="tagihan.html">
-          <div class="card-kicker">
-            <span>Rekap &amp; Bayaran</span>
-            <span>❖</span>
-          </div>
-          <h2>Tagihan &amp; Laporan Mengaji</h2>
-          <p>Pantau catatan pertemuan, total bayaran, dan koneksi data Excel online yang sudah terpasang.</p>
-          <span class="card-cta">Buka Halaman →</span>
+          <span class="card-cta">Buka juzamma.html →</span>
         </a>
       </div>
 
-      <section class="profile-panel" id="tentang-sabila">
+      <section class="profile-panel">
         <div class="profile-head">
           <h2>Tentang Sabila Course</h2>
           <p class="tagline">“Sarana Bimbingan Ilmu untuk Anak”</p>
@@ -471,76 +515,192 @@
       </section>
     </section>
 
-    <section class="tab-panel" id="tab-juzamma">
-      <div class="preview-box">
-        <h2>Pratinjau Modul Juz 'Amma</h2>
-        <p>Halaman terpisah <code>juzamma.html</code> memuat daftar surah Juz 30, mode sembunyi ayat/arti, dan kontrol ukuran mushaf.</p>
-        <a class="card-cta" href="juzamma.html">Buka juzamma.html →</a>
-      </div>
-    </section>
-
+    <!-- TAB 2: TAGIHAN & LAPORAN (TERPADU LANGSUNG) -->
     <section class="tab-panel" id="tab-tagihan">
-      <div class="preview-box">
-        <h2>Pratinjau Tagihan &amp; Laporan</h2>
-        <p>Halaman terpisah <code>tagihan.html</code> menghubungkan rekap pertemuan, status pembayaran, dan sumber data daring.</p>
-        <a class="card-cta" href="tagihan.html">Buka tagihan.html →</a>
+      <div class="sheet-panel">
+        <div class="section-label">Tagihan &amp; Laporan Mengaji</div>
+        <div class="toolbar">
+          <input
+            type="text"
+            id="searchInput"
+            class="search-box"
+            placeholder="Cari nama santri, tanggal, atau status..."
+          />
+          <button type="button" id="refreshBtn" class="btn-refresh">↻ Muat Ulang Data</button>
+        </div>
+        <div id="statusText" class="status-text">Memuat data dari Google Sheets...</div>
+        <div class="table-wrap" id="tableWrap">
+          <div class="empty-state">Sedang mengambil data...</div>
+        </div>
       </div>
     </section>
 
+    <!-- TAB 4: PROFIL -->
     <section class="tab-panel" id="tab-profil">
-      <div class="preview-box">
-        <h2>Ringkasan Identitas SABILA</h2>
-        <p><strong>Founder:</strong> Sa'adatul Ashfiya, M.H. — Pendekatan <em>talaqqi</em> yang menyeimbangkan Olah Fikir, Olah Dzikir, dan Olah Raga.</p>
+      <div class="sheet-panel">
+        <div class="section-label">Ringkasan Identitas SABILA</div>
+        <p style="font-size:0.92rem;line-height:1.7;color:var(--ink-soft);">
+          <strong>Sabila Course</strong> — “Sarana Bimbingan Ilmu untuk Anak”.<br />
+          <strong>Founder:</strong> Sa'adatul Ashfiya, M.H.<br />
+          Pendekatan <em>talaqqi</em> yang menyeimbangkan <strong>Olah Fikir</strong>, <strong>Olah Dzikir</strong>, dan <strong>Olah Raga</strong>.
+        </p>
       </div>
     </section>
   </main>
-
-  <div class="control-dock" role="region" aria-label="Pengaturan Tampilan">
-    <span>Motif:</span>
-    <button type="button" class="is-on" data-motif="subtle">Halus</button>
-    <button type="button" data-motif="medium">Sedang</button>
-    <button type="button" data-motif="none">Polos</button>
-    <button type="button" id="toggleFallback">Uji Fallback SVG</button>
-  </div>
 
   <footer>
     Sabila Course • Founder: Sa'adatul Ashfiya, M.H.
   </footer>
 
   <script>
-    const navButtons = document.querySelectorAll('.nav-pills button');
-    const panels = document.querySelectorAll('.tab-panel');
-    navButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const target = btn.dataset.tab;
-        navButtons.forEach((b) => b.classList.toggle('active', b === btn));
-        panels.forEach((p) => p.classList.toggle('active', p.id === `tab-${target}`));
-      });
-    });
-
-    const motifButtons = document.querySelectorAll('.control-dock button[data-motif]');
-    motifButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const mode = btn.dataset.motif;
-        document.body.dataset.motif = mode;
-        motifButtons.forEach((b) => b.classList.toggle('is-on', b === btn));
-      });
-    });
-
-    const logoImg = document.getElementById('sabilaLogo');
-    const toggleFallbackBtn = document.getElementById('toggleFallback');
+    // Cadangan SVG otomatis jika file 2.png belum terbaca
     const fallbackSvg =
       'data:image/svg+xml,' +
       encodeURIComponent(
         '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="120" viewBox="0 0 320 120"><rect width="320" height="120" rx="14" fill="#fffdf9"/><path d="M40 90 Q160 60 280 90 L270 108 Q160 82 50 108 Z" fill="#e4c57c"/><text x="160" y="54" text-anchor="middle" font-family="Georgia,serif" font-size="24" font-weight="bold" fill="#0e3328">SABILA COURSE</text><text x="160" y="96" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#184f3e">Sarana Bimbingan Ilmu untuk Anak</text></svg>'
       );
-    let usingFallback = false;
 
-    toggleFallbackBtn.addEventListener('click', () => {
-      usingFallback = !usingFallback;
-      logoImg.src = usingFallback ? fallbackSvg : '2.png';
-      toggleFallbackBtn.classList.toggle('is-on', usingFallback);
+    // Navigasi Tab
+    const navButtons = document.querySelectorAll('.nav-pills button[data-tab]');
+    const panels = document.querySelectorAll('.tab-panel');
+
+    function openTab(target) {
+      navButtons.forEach((b) => b.classList.toggle('active', b.dataset.tab === target));
+      panels.forEach((p) => p.classList.toggle('active', p.id === `tab-${target}`));
+      if (target === 'tagihan' && allRows.length === 0) {
+        loadSheet();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    navButtons.forEach((btn) => {
+      btn.addEventListener('click', () => openTab(btn.dataset.tab));
     });
+
+    document.querySelectorAll('[data-jump]').forEach((el) => {
+      el.addEventListener('click', () => openTab(el.dataset.jump));
+    });
+
+    // Integrasi Google Sheets CSV (Tagihan & Laporan)
+    const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSh6tYnEjb2ANT6O4n_TBUqXDBkbynasdPsKYR-Nrw3q_Lxv10ZilRMlCMekoLYEzavvgkQsIidDCig/pub?gid=0&single=true&output=csv';
+    let allRows = [];
+    let headers = [];
+
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let field = '';
+      let inQuotes = false;
+
+      for (let i = 0; i < text.length; i++) {
+        const char = text[i];
+        const next = text[i + 1];
+
+        if (char === '"') {
+          if (inQuotes && next === '"') {
+            field += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (char === ',' && !inQuotes) {
+          row.push(field.trim());
+          field = '';
+        } else if ((char === '\n' || char === '\r') && !inQuotes) {
+          if (char === '\r' && next === '\n') i++;
+          row.push(field.trim());
+          if (row.some((cell) => cell !== '')) rows.push(row);
+          row = [];
+          field = '';
+        } else {
+          field += char;
+        }
+      }
+
+      if (field.length > 0 || row.length > 0) {
+        row.push(field.trim());
+        if (row.some((cell) => cell !== '')) rows.push(row);
+      }
+
+      return rows;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function renderTable(rows) {
+      const wrap = document.getElementById('tableWrap');
+      if (!headers.length) {
+        wrap.innerHTML = '<div class="empty-state">Data spreadsheet masih kosong.</div>';
+        return;
+      }
+
+      if (!rows.length) {
+        wrap.innerHTML = '<div class="empty-state">Tidak ada data yang cocok dengan pencarian.</div>';
+        return;
+      }
+
+      const thead = '<thead><tr>' + headers.map((h) => `<th>${escapeHtml(h)}</th>`).join('') + '</tr></thead>';
+      const tbody =
+        '<tbody>' +
+        rows
+          .map(
+            (r) =>
+              '<tr>' +
+              headers.map((_, idx) => `<td>${escapeHtml(r[idx] || '')}</td>`).join('') +
+              '</tr>'
+          )
+          .join('') +
+        '</tbody>';
+
+      wrap.innerHTML = `<table>${thead}${tbody}</table>`;
+    }
+
+    async function loadSheet() {
+      const status = document.getElementById('statusText');
+      status.textContent = 'Memuat data dari Google Sheets...';
+      try {
+        const res = await fetch(CSV_URL + '&t=' + Date.now());
+        if (!res.ok) throw new Error('Gagal mengakses link CSV');
+        const text = await res.text();
+        const parsed = parseCSV(text);
+
+        if (!parsed.length) {
+          headers = [];
+          allRows = [];
+          status.textContent = 'Data kosong.';
+          renderTable([]);
+          return;
+        }
+
+        headers = parsed[0];
+        allRows = parsed.slice(1);
+        status.textContent = `Berhasil memuat ${allRows.length} baris data.`;
+        applyFilter();
+      } catch (err) {
+        status.textContent = 'Gagal memuat data. Pastikan spreadsheet sudah dipublikasikan ke web (Publish to web).';
+        document.getElementById('tableWrap').innerHTML =
+          '<div class="empty-state">Tidak bisa mengambil data saat ini. Coba klik Muat Ulang Data.</div>';
+      }
+    }
+
+    function applyFilter() {
+      const q = document.getElementById('searchInput').value.toLowerCase().trim();
+      const filtered = q
+        ? allRows.filter((row) => row.some((cell) => String(cell).toLowerCase().includes(q)))
+        : allRows;
+      renderTable(filtered);
+    }
+
+    document.getElementById('searchInput').addEventListener('input', applyFilter);
+    document.getElementById('refreshBtn').addEventListener('click', loadSheet);
+    loadSheet();
   </script>
 </body>
 </html>
